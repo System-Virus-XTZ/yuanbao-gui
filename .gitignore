@@ -1,0 +1,42 @@
+# 构建产物（build/ 内文件由 CMake 自动生成，无需入库）
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.apk
+*.aab
+*.idsig
+*.zip
+
+# 日志与运行数据（含聊天内容、群号、用户 ID）
+*.log
+logs/
+known_groups.json
+hb_sessions*.txt
+
+# 运行时配置：含明文凭证（APP_KEY/APP_SECRET/QQBOT_*/WEIXIN_*）
+# 说明：仓库里的 config.json 是「已去敏的模板」（打包进 qrc，必须入库）；
+#       程序运行时读写的是 exe 同目录的 config.json（已在 build/ 中被忽略）
+#       或 %APPDATA%\Yuanbao\YuanbaoGUI\www\config.json（不在仓库内）。
+# 请勿把真实凭证写进仓库里的 config.json。
+config.local.json
+
+# 调试/临时产物（.tmp/qrc_utf8.py 是构建必需，不忽略）
+.tmp/*
+!.tmp/qrc_utf8.py
+
+# 编辑器/IDE
+.vscode/
+.idea/
+*.user
+
+# 系统文件
+Thumbs.db
+.DS_Store

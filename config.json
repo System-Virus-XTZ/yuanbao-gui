@@ -1,0 +1,22 @@
+{
+  "API_DOMAIN": "bot.yuanbao.tencent.com",
+  "WS_URL": "wss://bot-wss.yuanbao.tencent.com/wss/connection",
+  "HEARTBEAT_INTERVAL": 10,
+  "FORWARD_MODE_ENABLED": false,
+  "FORWARD_AT_ONLY": false,
+  "FORWARD_AT_YUANBAO": true,
+  "MSG_LOG_ENABLED": true,
+  "RECALL_MONITOR_ENABLED": true,
+  "BOTS": [
+    {
+      "NAME": "Bot 1",
+      "APP_KEY": "",
+      "APP_SECRET": ""
+    },
+    {
+      "NAME": "Bot 2",
+      "APP_KEY": "",
+      "APP_SECRET": ""
+    }
+  ]
+}
