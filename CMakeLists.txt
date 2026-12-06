@@ -91,7 +91,7 @@ foreach(f ${QML_FILES})
   set(QML_ENTRIES "${QML_ENTRIES}        <file alias=\"${base}\">${CMAKE_CURRENT_SOURCE_DIR}/${f}</file>\n")
 endforeach()
 
-# 生成 resources.qrc（用 Python 保证 UTF-8+BOM 编码）
+# 生成 resources.qrc（CMake 直接写入 UTF-8+BOM，无需 Python 依赖）
 string(CONCAT QRC_CONTENT
   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
   "<!DOCTYPE RCC>\n"
@@ -104,18 +104,10 @@ string(CONCAT QRC_CONTENT
   "  </qresource>\n"
   "</RCC>\n"
 )
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/resources.qrc.tmp ${QRC_CONTENT})
-execute_process(
-  COMMAND python ${CMAKE_CURRENT_SOURCE_DIR}/.tmp/qrc_utf8.py
-          ${CMAKE_CURRENT_BINARY_DIR}/resources.qrc.tmp
-          ${CMAKE_CURRENT_BINARY_DIR}/resources.qrc
-  RESULT_VARIABLE QRC_PY_RESULT
-)
-if(NOT QRC_PY_RESULT EQUAL 0)
-  string(ASCII 239 187 191 QRC_BOM)
-  file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/resources.qrc "${QRC_BOM}${QRC_CONTENT}")
-endif()
-file(REMOVE ${CMAKE_CURRENT_BINARY_DIR}/resources.qrc.tmp)
+# 打包条目均为 ASCII 文件名（config.json / Main.qml），
+# EF BB BF 前缀即 UTF-8 BOM，rcc 各平台解析一致。
+string(ASCII 239 187 191 QRC_BOM)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/resources.qrc "${QRC_BOM}${QRC_CONTENT}")
 
 # ── Android APK 配置（必须在 add_executable 前设置）──
 if(ANDROID_ABI)

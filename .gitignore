@@ -28,9 +28,8 @@ hb_sessions*.txt
 # 请勿把真实凭证写进仓库里的 config.json。
 config.local.json
 
-# 调试/临时产物（.tmp/qrc_utf8.py 是构建必需，不忽略）
-.tmp/*
-!.tmp/qrc_utf8.py
+# 调试/临时产物
+.tmp/
 
 # 编辑器/IDE
 .vscode/

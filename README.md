@@ -32,9 +32,8 @@ yuanbao-gui/
 │                               #   component GroupRow / MemberRow  列表行
 ├── config.json                 # 配置模板（已去敏，运行时实际读 exe 旁的那份）
 ├── ico/                        # 贴纸图标（运行时资源）
-├── CMakeLists.txt              # 构建配置（qrc 由 Python 脚本生成，保证 UTF-8）
+├── CMakeLists.txt              # 构建配置（qrc 由 CMake 直接写入 UTF-8+BOM）
 ├── android/                    # APK 清单（Android 版 OpenSSL 放在项目外，见下方构建说明）
-├── .tmp/qrc_utf8.py            # qrc 编码辅助脚本（构建必需，勿删）
 └── README.md / .gitignore
 ```
 
@@ -131,7 +130,6 @@ Qt 官方预编译的 MinGW DLL 链接 `msvcrt`，**必须用同样链接 msvcrt
 | Qt 6.x | 需含 `Core` `Gui` `Qml` `Quick` `QuickControls2` `QuickDialogs2`（**不需要 Widgets、不需要 WebView**） |
 | OpenSSL | WSS 加密连接必需 |
 | CMake ≥ 3.16 + MinGW-w64 | **编译器 CRT 必须与 Qt 一致**（通常 msvcrt） |
-| Python（构建期） | `.tmp/qrc_utf8.py` 生成 UTF-8+BOM 的 qrc |
 | Android SDK + NDK + JDK 17 | 仅 APK 构建需要 |
 | Android 版 OpenSSL | 仅 APK 构建需要；放在项目外，用 `-DANDROID_OPENSSL_DIR` 指定 |
 
